@@ -5,7 +5,12 @@
  *   build resolves @import from the filesystem. Load those with a <link> in the head() of
  *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
  */
-@import "tailwindcss" source(none);
+/* Preflight (Tailwind's element reset) is left out on purpose: the imported VitrineHub panel
+ * relies on browser default element styles. Restore the single "tailwindcss" import when the
+ * panel is rebuilt with components. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../src";
 @import "tw-animate-css";
 

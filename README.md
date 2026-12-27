@@ -1,29 +1,30 @@
-# Welcome to your Lovable project
+# VitrineHub — INFORTEC
 
-This project was built with [Lovable](https://lovable.dev).
+Plataforma SaaS de vitrines digitais e gestão de estabelecimentos.
 
-## Build with Lovable
+## Estado desta entrega
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- Lojas, usuários, produtos, pedidos, assinaturas e pagamentos fictícios removidos dos dados iniciais.
+- Nenhum banco de dados foi criado, migrado, apagado ou alterado por esta preparação do pacote.
+- O catálogo de planos e as configurações padrão da plataforma foram preservados.
+- O cardápio público é dinâmico e utiliza os dados do estabelecimento selecionado; não existe vitrine de demonstração fixa.
+- O Lovable poderá criar áreas de teste isoladas, com dados claramente identificados como testes, sem misturá-los aos cadastros reais.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+As instruções de continuidade e os cuidados para a nova conta Lovable estão em `docs/INSTRUCOES_LOVABLE_TRANSFERENCIA.md`.
 
-## Development
+## Desenvolvimento
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requer Node.js e npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
 
-## Built with
+## Verificações
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+npm run lint
+npm test
+npm run build
+```

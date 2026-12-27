@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The VitrineHub panel is the imported prototype, kept as-is: page frame in `src/vitrinehub/shell.ts`, logic in `public/vitrinehub/app.js` (classic global script, inline handlers), styles in `public/vitrinehub/app.css`. Why: a faithful import comes first; replace it screen by screen rather than patching the script.
+- Tailwind preflight is left out of `src/styles.css` while the prototype is in use. Why: the prototype depends on browser default element styles.
+- The source SQL migrations live in `docs/banco-referencia/` as reference, not in `drizzle/`. Why: the user has not authorised database work; nothing there is applied.
