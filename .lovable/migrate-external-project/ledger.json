@@ -1,13 +1,79 @@
 [
-  {"capability":"code","source":"code archive (TanStack Start, Lovable-made): panel, public menu, order tracking, tests, docs","outcome":"migrate as-is","status":"migrated","next_action":"build fails until src/integrations/supabase exists; those files are created only by enabling Lovable Cloud"},
-  {"capability":"schema","source":"drizzle/migrations 0000-0004 (6 tables, RPCs, policies)","outcome":"kept as reference only in docs/banco-referencia; not applied","status":"pending","next_action":"user ruled out database work in this stage; apply only when the user authorises"},
-  {"capability":"records","source":"none in archive (demo data removed at source)","outcome":"none to migrate","status":"accepted","next_action":""},
-  {"capability":"auth identities","source":"no user export in archive","outcome":"migrate later","status":"pending","next_action":"ask for user export when database stage starts"},
-  {"capability":"authorization","source":"roles platform_admin/owner/manager/attendant/viewer enforced by SQL functions and policies","outcome":"depends on schema","status":"pending","next_action":"comes with the schema"},
-  {"capability":"uploaded file bytes","source":"storage buckets for product photos and logos referenced in code; no files in archive","outcome":"depends on backend","status":"pending","next_action":"create with backend stage"},
-  {"capability":"external providers","source":"WhatsApp links (wa.me)","outcome":"preserved","status":"migrated","next_action":"verify once the app builds"},
-  {"capability":"public endpoints / webhooks / schedules","source":"none found","outcome":"none","status":"accepted","next_action":""},
-  {"capability":"secrets","source":".env removed at source; supabase/config.toml of the previous account not copied","outcome":"not transferred","status":"accepted","next_action":"Lovable Cloud supplies its own when enabled"},
-  {"capability":"cutover","source":"previous Lovable account backend","outcome":"not connected","status":"accepted","next_action":""},
-  {"capability":"verification","source":"35 tests passed in isolated run before import; screens partly audited against a simulated server","outcome":"incomplete","status":"pending","next_action":"after the app builds: run tests, open /auth, /painel, /loja/<slug>, /acompanhar/<token>; finish audit of Central INFORTEC, roles and storefront"}
+  {
+    "capability": "code",
+    "source": "code archive (TanStack Start, Lovable-made): panel, public menu, order tracking, tests, docs",
+    "outcome": "migrate as-is",
+    "status": "migrated",
+    "next_action": "app runs; /auth verified in browser. Typecheck fails (93 errors) until schema exists"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle/migrations 0000-0004 (6 tables, RPCs, policies)",
+    "outcome": "kept as reference only in docs/banco-referencia; not applied",
+    "status": "pending",
+    "next_action": "user ruled out database work in this stage; apply only when the user authorises"
+  },
+  {
+    "capability": "records",
+    "source": "none in archive (demo data removed at source)",
+    "outcome": "none to migrate",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "no user export in archive",
+    "outcome": "migrate later",
+    "status": "pending",
+    "next_action": "ask for user export when database stage starts"
+  },
+  {
+    "capability": "authorization",
+    "source": "roles platform_admin/owner/manager/attendant/viewer enforced by SQL functions and policies",
+    "outcome": "depends on schema",
+    "status": "pending",
+    "next_action": "comes with the schema"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "storage buckets for product photos and logos referenced in code; no files in archive",
+    "outcome": "depends on backend",
+    "status": "pending",
+    "next_action": "create with backend stage"
+  },
+  {
+    "capability": "external providers",
+    "source": "WhatsApp links (wa.me)",
+    "outcome": "preserved",
+    "status": "migrated",
+    "next_action": "verify once the app builds"
+  },
+  {
+    "capability": "public endpoints / webhooks / schedules",
+    "source": "none found",
+    "outcome": "none",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": ".env removed at source; supabase/config.toml of the previous account not copied",
+    "outcome": "not transferred",
+    "status": "accepted",
+    "next_action": "Lovable Cloud supplies its own when enabled"
+  },
+  {
+    "capability": "cutover",
+    "source": "previous Lovable account backend",
+    "outcome": "not connected",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "verification",
+    "source": "35 tests passed in isolated run before import; screens partly audited against a simulated server",
+    "outcome": "incomplete",
+    "status": "pending",
+    "next_action": "/auth opens and 35 tests pass after import; panel, storefront and tracking need the schema to be checked"
+  }
 ]
