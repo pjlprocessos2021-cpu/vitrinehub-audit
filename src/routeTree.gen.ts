@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAdministradorGeralRouteImport } from './routes/_authenticated/administrador-geral'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AcompanharTokenRouteImport } from './routes/acompanhar.$token'
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
@@ -30,6 +31,12 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdministradorGeralRoute =
+  AuthenticatedAdministradorGeralRouteImport.update({
+    id: '/administrador-geral',
+    path: '/administrador-geral',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
@@ -49,6 +56,7 @@ const LojaSlugRoute = LojaSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/administrador-geral': typeof AuthenticatedAdministradorGeralRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/loja/$slug': typeof LojaSlugRoute
@@ -56,6 +64,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/administrador-geral': typeof AuthenticatedAdministradorGeralRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/loja/$slug': typeof LojaSlugRoute
@@ -65,20 +74,34 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/administrador-geral': typeof AuthenticatedAdministradorGeralRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/acompanhar/$token': typeof AcompanharTokenRoute
   '/loja/$slug': typeof LojaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/painel' | '/acompanhar/$token' | '/loja/$slug'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/administrador-geral'
+    | '/painel'
+    | '/acompanhar/$token'
+    | '/loja/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/painel' | '/acompanhar/$token' | '/loja/$slug'
+  to:
+    | '/'
+    | '/auth'
+    | '/administrador-geral'
+    | '/painel'
+    | '/acompanhar/$token'
+    | '/loja/$slug'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/administrador-geral'
     | '/_authenticated/painel'
     | '/acompanhar/$token'
     | '/loja/$slug'
@@ -115,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/administrador-geral': {
+      id: '/_authenticated/administrador-geral'
+      path: '/administrador-geral'
+      fullPath: '/administrador-geral'
+      preLoaderRoute: typeof AuthenticatedAdministradorGeralRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
       path: '/painel'
@@ -140,10 +170,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdministradorGeralRoute: typeof AuthenticatedAdministradorGeralRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdministradorGeralRoute: AuthenticatedAdministradorGeralRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
 }
 

@@ -9,7 +9,8 @@
   const ADMIN_PLAN_PAGES=['operations','notifications','logistics','inventory','production','purchases','orders','customers','crm','reports','analytics'];
   const access=()=>{const s=store();return s?ctx.stores[s.id]:null};
   function lockReason(p){
-    if(admin)return '';
+    // Administrador Geral sem lojas: só a Central e o cadastro de estabelecimentos fazem sentido.
+    if(admin)return !db.stores.length&&!PLATFORM_PAGES.includes(p)&&p!=='stores'?'Cadastre o primeiro estabelecimento para abrir esta área.':'';
     if(PLATFORM_PAGES.includes(p))return 'Área exclusiva da administração do VitrineHub.';
     const a=access();if(!a)return '';
     if(ADMIN_PLAN_PAGES.includes(p)&&a.plan!=='Administrativo')return 'Disponível no plano Administrativo. Seu plano atual é '+a.plan+'.';
@@ -45,7 +46,7 @@
   window.go=function(p){const why=lockReason(p);if(why){toast(why);return}return baseGo(p)};
   const baseRender=window.render;
   window.render=function(){
-    if(lockReason(page))page='dashboard';
+    if(lockReason(page))page=admin?'platform':'dashboard';
     const out=baseRender();paintChrome();
     const a=access(),root=document.getElementById('content');
     if(!admin&&a&&!a.active&&root){
@@ -106,6 +107,7 @@
     if(['orders','operations','dashboard','logistics','platform'].includes(page)&&!document.getElementById('modalBackdrop').classList.contains('show'))render();
   }).catch(()=>{})},20000);
   document.getElementById('activeStore').addEventListener('change',paintChrome);
-  if(lockReason(page))page='dashboard';
-  render();
+  if(lockReason(page))page=admin?'platform':'dashboard';
+  // O Administrador Geral começa pela Central.
+  if(admin)window.go('platform');else render();
 })();

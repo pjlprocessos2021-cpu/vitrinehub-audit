@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -73,7 +73,9 @@ function Painel() {
         if (cancelled) return;
         window.__vhCloud = cloud;
         const stores = cloud.load()["stores"];
-        setState({ kind: Array.isArray(stores) && stores.length > 0 ? "ready" : "onboarding" });
+        // The Administrador Geral opens the Central even before any establishment exists.
+        const hasStores = Array.isArray(stores) && stores.length > 0;
+        setState({ kind: hasStores || cloud.ctx.isPlatformAdmin ? "ready" : "onboarding" });
       })
       .catch((error: unknown) => {
         if (cancelled) return;
@@ -126,6 +128,9 @@ function Painel() {
           <button className="btn btn-primary" type="button" onClick={() => window.location.reload()}>
             Tentar de novo
           </button>
+          <p className="muted" style={{ marginBottom: 0 }}>
+            É da INFORTEC? <Link to="/administrador-geral">Cadastro do Administrador Geral</Link>
+          </p>
         </div>
       )}
       {state.kind === "onboarding" && <Onboarding />}
@@ -255,6 +260,9 @@ function Onboarding() {
           </button>
         </div>
       </form>
+      <p className="muted" style={{ marginBottom: 0 }}>
+        É da INFORTEC? <Link to="/administrador-geral">Cadastro do Administrador Geral</Link>
+      </p>
     </div>
   );
 }
