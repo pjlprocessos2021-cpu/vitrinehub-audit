@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as cloudClient } from "@/integrations/supabase/client";
+import { asVh } from "@/vitrinehub/db-types";
 import {
   DEFAULT_OPERATING_TIMEZONE,
   OPERATING_DAYS,
@@ -8,6 +9,9 @@ import {
   type OperatingDayKey,
   type OperatingHours,
 } from "@/vitrinehub/operating-hours";
+
+// Typed with the reference schema until the generated types carry the tables.
+const supabase = asVh(cloudClient);
 
 type StoreSettings = Record<string, unknown>;
 type PanelCloud = NonNullable<Window["__vhCloud"]>;

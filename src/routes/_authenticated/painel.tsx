@@ -2,12 +2,16 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as cloudClient } from "@/integrations/supabase/client";
+import { asVh } from "@/vitrinehub/db-types";
 import { bootCloud } from "@/vitrinehub/cloud";
 import { PLANS, TRIAL_DAYS } from "@/vitrinehub/plans";
 import { money } from "@/vitrinehub/public-types";
 import { shellHtml } from "@/vitrinehub/shell";
 import { OperatingHoursPanel } from "@/components/panel/OperatingHoursPanel";
+
+// Typed with the reference schema until the generated types carry the tables.
+const supabase = asVh(cloudClient);
 
 const title = "VitrineHub | Central Administrativa";
 const description =

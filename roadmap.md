@@ -7,4 +7,4 @@
 
 ## Central INFORTEC (Administrador Geral)
 - [x] Tela /administrador-geral, regra do código de instalação e Central sem lojas (código pronto).
-- [ ] Aguarda autorização do usuário: aplicar docs/banco-referencia 0000-0005, segredo INFORTEC_SETUP_CODE e ligar a entrada com Google e Lovable. Depois, testar o cadastro na visualização.
+- [ ] Usuário respondeu "Ainda não" (29/12): nada criado no banco. Quando autorizar: aplicar docs/banco-referencia 0000-0005, segredo INFORTEC_SETUP_CODE e ligar a entrada com Google e Lovable. Depois, testar o cadastro na visualização.

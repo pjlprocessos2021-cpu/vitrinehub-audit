@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { asVh } from "@/vitrinehub/db-types";
 import { isSetupCodeConfigured, matchesSetupCode } from "@/vitrinehub/admin-setup";
 
 export type AdminSetupStatus =
@@ -15,13 +15,10 @@ export type AdminSetupStatus =
 export type AdminClaimResult =
   { ok: true } | { ok: false; reason: "unavailable" | "not_configured" | "wrong_code" | "taken" | "no_email" };
 
-// The generated types only know functions that exist in the database, so these calls are untyped.
-const untyped = (client: unknown) => client as SupabaseClient;
-
 export const getAdminSetupStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AdminSetupStatus> => {
-    const db = untyped(context.supabase);
+    const db = asVh(context.supabase);
     const mine = await db.rpc("is_platform_admin");
     const exists = await db.rpc("platform_admin_exists");
     if (mine.error || exists.error) return { state: "unavailable" };
@@ -44,7 +41,7 @@ export const claimFirstPlatformAdmin = createServerFn({ method: "POST" })
     // The caller is verified and the code matched; only now use the privileged client.
     // The database function grants the role only while no Administrador Geral exists.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const claimed = await untyped(supabaseAdmin).rpc("claim_first_platform_admin", { _user_id: context.userId });
+    const claimed = await asVh(supabaseAdmin).rpc("claim_first_platform_admin", { _user_id: context.userId });
     if (claimed.error) {
       console.error("claim_first_platform_admin", claimed.error.message);
       return { ok: false, reason: "unavailable" };

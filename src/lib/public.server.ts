@@ -1,11 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 
-import type { Database } from "@/integrations/supabase/types";
+import type { VhDatabase } from "@/vitrinehub/db-types";
 
 // Signed-out reads for public pages: only the public_menu and track_order functions are reachable.
 export function createPublicClient() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  return createClient<VhDatabase>(process.env["SUPABASE_URL"]!, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     // Opaque sb_ keys aren't JWTs; send only apikey, not the default Authorization bearer.
     global: {

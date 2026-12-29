@@ -1,13 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as cloudClient } from "@/integrations/supabase/client";
+import { asVh } from "@/vitrinehub/db-types";
 import { prepareWhatsAppMessage } from "@/vitrinehub/whatsapp";
 import { CustomerAccount, type CustomerProfile } from "@/components/storefront/CustomerAccount";
 import { placeCustomerOrder } from "@/lib/customer.functions";
 import { checkoutAttemptKey, clearCheckoutAttempt } from "@/vitrinehub/checkout-attempt";
 import { CLOSED_ORDER_MESSAGE, formatOperatingHours, isStoreOpen } from "@/vitrinehub/operating-hours";
 import { money, parseMenu, type MenuProduct, type PublicMenu } from "@/vitrinehub/public-types";
+
+// Typed with the reference schema until the generated types carry the tables.
+const supabase = asVh(cloudClient);
 
 // Black or white text, whichever reads better on the store's own color.
 function textOn(hex: string): string {

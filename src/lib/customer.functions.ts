@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { asVh } from "@/vitrinehub/db-types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const orderSchema = z.object({
@@ -41,7 +42,7 @@ export const placeCustomerOrder = createServerFn({ method: "POST" })
     // Customer id and e-mail come from the validated session, never from the browser.
     // The order and its link to the customer are written in one database transaction;
     // repeating the same key returns the order already created.
-    const { data: placed, error: placeError } = await supabaseAdmin.rpc("place_order", {
+    const { data: placed, error: placeError } = await asVh(supabaseAdmin).rpc("place_order", {
       _slug: data.slug,
       _order: data.order,
       _idempotency_key: data.idempotencyKey,

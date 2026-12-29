@@ -1,10 +1,14 @@
 // Browser-only bridge between the prototype panel (public/vitrinehub/app.js) and Lovable Cloud.
 // The panel keeps one in-memory object; this module builds it from the database on boot and
 // writes back only what changed, per establishment, so row-level security isolates each store.
-import { supabase } from "@/integrations/supabase/client";
+import { supabase as cloudClient } from "@/integrations/supabase/client";
+import { asVh } from "@/vitrinehub/db-types";
 import type { Json } from "@/integrations/supabase/types";
 
 import { PLANS, isAccessActive, isPlanName, planLevel } from "./plans";
+
+// Typed with the reference schema until the generated types carry the tables.
+const supabase = asVh(cloudClient);
 
 type Obj = Record<string, unknown>;
 
